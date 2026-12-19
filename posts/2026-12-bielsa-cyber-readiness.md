@@ -13,7 +13,7 @@ summary: "A plan is not a performance, and an Argentine football coach with a bu
 
 ## The madman who wore a tracksuit to the Premier League
 
-Let's start with the man. Marcelo Bielsa, born in Rosario, Argentina in 1955, is known across the football world as *El Loco*, "the madman". He has managed Argentina, Chile, Athletic Bilbao and Marseille, and he is currently in charge of Uruguay. He once took the Lazio job and walked out two days later, which takes a special kind of conviction. In 2017 Pep Guardiola, a man with a few trophies of his own, called him the best coach in the world.
+Let's start with the man. Marcelo Bielsa, born in Rosario, Argentina in 1955, is known across the football world as *El Loco*, "the madman". He has managed Argentina, Chile, Athletic Bilbao and Marseille. He once took the Lazio job and walked out two days later, which takes a special kind of conviction. In 2017 Pep Guardiola, a man with a few trophies of his own, called him the best coach in the world.
 
 Then, in June 2018, he arrived at Leeds United, a proud club that had spent the best part of two decades wondering where it all went wrong. What followed was part football, part religious revival. Bielsa watched matches crouched on an upturned bucket and ran his players into a condition the rest of the Championship could only envy. In 2020 Leeds won the league and returned to the Premier League after 16 years away. The city renamed a street *Marcelo Bielsa Way* the following day.
 
@@ -32,13 +32,13 @@ Strip away the bucket and the PowerPoint, and Bielsa's method is a loop we would
 
 The point isn't predicting every incident. It's preparing a team that can respond to whichever one turns up.
 
-Most organisations already have the paperwork(and lots of it). They have an incident response plan, a crisis comms template and a business continuity document that someone updated before the last audit. What far fewer have is evidence that any of it works when it's 2am, the an admin account is doing odd things and the CEO is on a beach with patchy Wi-Fi. A document can't contain an attacker. People(more frequently automation) do that, and people get better through practice.
+Most organisations already have the paperwork (and lots of it). They have an incident response plan, a crisis comms template and a business continuity document that someone updated before the last audit. What far fewer have is evidence that any of it works when it's 2am, an admin account is doing odd things and the CEO is on a beach with patchy Wi-Fi. A document can't contain an attacker. People (more frequently automation) do that, and people get better through practice.
 
 The UK's National Cyber Security Centre has been saying something similar for a while. Its Director of Operations, Paul Chichester, put it bluntly: "if you do only one thing on a regular basis, incident exercising should be it." The NCSC's free *Exercise in a Box* and its assured Cyber Incident Exercising scheme exist precisely because so many teams have plans they've never played.
 
 ## Why it matters, whoever you are
 
-For seasoned practitioners, the lesson is about intelligence that changes behaviour. Threat intel reports (write-ups of what attackers are actually doing) are only useful when they alter how you train. I have a paticular bugbear for intel reports for the sake of them, if they are not tuned to your environment and there isnt a call to action then there's no point. Bielsa's analysts didn't produce dossiers to sit on a shelf, every insight became a drill. The same should be true of adversary tactics, techniques and procedures (TTPs, the attacker's playbook). Each one should become a scenario, a detection improvement, a control question and a rehearsal.
+For seasoned practitioners, the lesson is about intelligence that changes behaviour. Threat intel reports (write-ups of what attackers are actually doing) are only useful when they alter how you train. I have a particular bugbear for intel reports for the sake of them, if they are not tuned to your environment and there isn't a call to action then there's no point. Bielsa's analysts didn't produce dossiers to sit on a shelf, every insight became a drill. The same should be true of adversary tactics, techniques and procedures (TTPs, the attacker's playbook). Each one should become a scenario, a detection improvement, a control question and a rehearsal.
 
 For those newer to security, perhaps drawn in by the AI wave, the takeaway is simpler. Security isn't mostly about clever tools. It's about whether a group of people can make good decisions quickly with incomplete information. That's as true for the CEO deciding whether to take payments offline as it is for the analyst deciding whether an alert is real. AI won't rehearse your escalation path for you.
 
