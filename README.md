@@ -18,11 +18,25 @@ npm run fetch-feeds   # optional: pulls real data (set ABUSE_CH_KEY for the C2 l
 npm run dev
 ```
 
+## Write a post
+
+Add a Markdown file to `posts/` (e.g. `posts/2027-01-my-post.md`) starting with:
+
+```
+---
+title: "Post title"
+date: 2027-01-15
+tag: Threat intel
+summary: "One or two sentences for cards, search results and link previews."
+---
+```
+
+Push it and the Action builds `/writing/my-post/`, adds it to the landing page, the writing index and `/feed.xml`. An opening `*italic line*` becomes the standfirst and a `**TL;DR:**` paragraph gets a callout box. Add `draft: true` to keep a post off the site. Preview locally with `npm run dev`.
+
 ## Edit content
 
 Everything you'll edit by hand is in `src/content.js`:
 - the weekly note
-- your posts
 - your projects
 - your LinkedIn link and email address
 

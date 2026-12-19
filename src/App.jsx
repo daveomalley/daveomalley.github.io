@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import ThreatMap from './ThreatMap.jsx';
 import COUNTRIES from './data/countries.json';
 import LAND from './data/land.json';
-import { site, weeklyNote, posts, projects } from './content.js';
+import { site, weeklyNote, projects } from './content.js';
 
 const REGIONS = ['Europe', 'North America', 'Latin America', 'Asia-Pacific', 'Middle East & Africa'];
 const WINDOWS = [[24, '24h'], [168, '7d'], [720, '30d']];
@@ -16,12 +16,14 @@ const ranked = (obj, n) => Object.entries(obj).sort((a, b) => b[1] - a[1]).slice
 
 export default function App() {
   const [data, setData] = useState({ generatedAt: null, events: [] });
+  const [posts, setPosts] = useState([]);
   const [f, setF] = useState(INIT);
   const set = (patch) => setF((s) => ({ ...s, ...patch }));
   const now = Math.floor(Date.now() / 1000);
 
   useEffect(() => {
     fetch('/data/events.json', { cache: 'no-cache' }).then((r) => r.json()).then(setData).catch(() => {});
+    fetch('/data/posts.json').then((r) => r.json()).then(setPosts).catch(() => {});
   }, []);
 
   const all = data.events;
@@ -54,7 +56,7 @@ export default function App() {
         <div className="wrap top-in">
           <a href="#" className="brand">{site.name}<span>_</span></a>
           <nav aria-label="Main">
-            <a href="#map">Threat map</a><a href="#writing">Writing</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+            <a href="#map">Threat map</a><a href="/writing/">Writing</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
           </nav>
         </div>
       </header>
@@ -169,7 +171,7 @@ export default function App() {
         </section>
 
         <section id="writing" className="section">
-          <div className="row-between"><h2 className="h-md">Latest writing</h2></div>
+          <div className="row-between"><h2 className="h-md">Latest writing</h2>{posts.length > 0 && <a href="/writing/">All posts →</a>}</div>
           {posts.length === 0 ? <p className="muted">First posts coming soon.</p> : (
             <div className="cards">
               {posts.slice(0, 3).map((p) => (

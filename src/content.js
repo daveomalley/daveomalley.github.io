@@ -12,9 +12,7 @@ export const site = {
 // export const weeklyNote = { week: 'Week 52', headline: '…', body: '…', href: '/notes/2026-52' };
 export const weeklyNote = null;
 
-// Latest writing. Newest first. Empty list shows a "first post coming soon" line.
-// { date: '19 Dec 2026', tag: 'Threat intel', title: '…', summary: '…', href: '…' }
-export const posts = [];
+// Posts live in posts/*.md and are built into pages automatically (see scripts/build-posts.mjs).
 
 export const projects = [
   {
