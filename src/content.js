@@ -29,11 +29,4 @@ export const projects = [
     href: '',
     art: 'city',
   },
-  {
-    title: 'Attack knowledge graph',
-    body: 'A MITRE ATT&CK knowledge graph with detection-engineering views and an AI copilot for working through a threat.',
-    stack: 'React · Graph · LLM copilot',
-    href: '',
-    art: 'graph',
-  },
 ];
