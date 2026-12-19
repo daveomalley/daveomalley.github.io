@@ -11,6 +11,7 @@ const INIT = { q: '', region: 'all', sector: 'all', actor: 'all', win: 168, show
 
 const ago = (s) => (s < 3600 ? `${Math.max(1, Math.round(s / 60))}m ago` : s < 172800 ? `${Math.round(s / 3600)}h ago` : `${Math.round(s / 86400)}d ago`);
 const countBy = (xs, f) => xs.reduce((m, x) => ((m[f(x)] = (m[f(x)] || 0) + 1), m), {});
+const NAMED = (e) => e.a !== 'Unattributed' && !/^unknown/i.test(e.a);
 const ranked = (obj, n) => Object.entries(obj).sort((a, b) => b[1] - a[1]).slice(0, n);
 
 export default function App() {
@@ -26,7 +27,7 @@ export default function App() {
   const all = data.events;
   const sectors = useMemo(() => ranked(countBy(all.filter((e) => e.k === 'v' && e.s !== 'Unknown'), (e) => e.s), 20).map(([s]) => s), [all]);
   const groupsV = useMemo(() => ranked(countBy(all.filter((e) => e.k === 'v'), (e) => e.a), 25).map(([a]) => a), [all]);
-  const groupsC = useMemo(() => ranked(countBy(all.filter((e) => e.k === 'c'), (e) => e.a), 15).map(([a]) => a), [all]);
+  const groupsC = useMemo(() => ranked(countBy(all.filter((e) => e.k === 'c' && NAMED(e)), (e) => e.a), 15).map(([a]) => a), [all]);
 
   const list = useMemo(() => {
     const q = f.q.trim().toLowerCase();
@@ -42,7 +43,7 @@ export default function App() {
   }, [all, f, now]);
 
   const nV = list.filter((e) => e.k === 'v').length;
-  const topActors = ranked(countBy(list, (e) => `${e.k}|${e.a}`), 5).map(([key, n]) => ({ k: key[0], name: key.slice(2), n }));
+  const topActors = ranked(countBy(list.filter(NAMED), (e) => `${e.k}|${e.a}`), 5).map(([key, n]) => ({ k: key[0], name: key.slice(2), n }));
   const max = topActors[0]?.n || 1;
   const scope = [f.region === 'all' ? 'Global' : f.region, f.sector !== 'all' && f.sector, f.actor !== 'all' && f.actor, `last ${WINDOWS.find(([v]) => v === f.win)[1]}`].filter(Boolean).join(' · ');
   const updated = data.generatedAt ? `UPDATED ${new Date(data.generatedAt).toISOString().slice(11, 16)} UTC · REFRESHES EVERY 30 MIN` : 'WAITING FOR THE FIRST FEED UPDATE';

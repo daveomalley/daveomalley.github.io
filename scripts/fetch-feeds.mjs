@@ -101,7 +101,7 @@ async function threatfox() {
     const cc = lookup(geo, ip);
     const t = toTs((i.first_seen || '').replace(' UTC', 'Z').replace(' ', 'T'));
     if (!t || !cc || !COUNTRIES[cc]) return [];
-    return [{ id: id(`c|${ip}`), t, k: 'c', cc, a: i.malware_printable || 'Unknown' }];
+    return [{ id: id(`c|${ip}`), t, k: 'c', cc, a: /^unknown/i.test(i.malware_printable || '') || !i.malware_printable ? 'Unattributed' : i.malware_printable }];
   });
 }
 
