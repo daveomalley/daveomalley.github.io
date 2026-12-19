@@ -1,0 +1,22 @@
+{
+  "name": "daveomalley-dev",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "fetch-feeds": "node scripts/fetch-feeds.mjs"
+  },
+  "dependencies": {
+    "@deck.gl/core": "^9.4.2",
+    "@deck.gl/layers": "^9.4.2",
+    "@deck.gl/react": "^9.4.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.4"
+  }
+}
