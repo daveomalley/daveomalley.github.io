@@ -72,7 +72,7 @@ export default function App() {
           <dl className="card facts">
             <dt>NOW</dt><dd>Director of Operational Security, Monzo</dd>
             <dt>BEFORE</dt><dd>Senior TPM Cyber, Capital One UK · Lead Java developer, MHR</dd>
-            <dt>FOCUS</dt><dd>Threat intel · Offensive security · SOAR/SIEM · AI in security ops</dd>
+            <dt>FOCUS</dt><dd>AI in security ops · Offensive security · SOAR/SIEM · Threat intel</dd>
             <dt>BASED</dt><dd>United Kingdom</dd>
           </dl>
         </section>
