@@ -9,7 +9,8 @@ import LAND from './data/land.json';
 const VIEW = new OrthographicView({ flipY: false });
 const LAT_TOP = 80, LAT_BOTTOM = -58;
 const ORANGE = [255, 138, 61], BLUE = [77, 163, 255];
-const RECENT = 2 * 3600;
+const RECENT = 3600;
+const MAX_PULSES = 6;
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const reducedMotion =() => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -49,14 +50,14 @@ export default function ThreatMap({ events, now }) {
     return [...m.values()].map((g) => {
       const [name, lat, lon] = COUNTRIES[g.cc];
       const top = Object.entries(g.actors).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([a]) => a);
-      return { ...g, name, top, pos: [lon + (g.k === 'c' ? 1.6 : 0), lat + (g.k === 'c' ? -1.2 : 0)], fresh: now - g.latest < RECENT };
-    });
+      return { ...g, name, top, pos: [lon + (g.k === 'c' ? 2.2 : 0), lat + (g.k === 'c' ? -1.6 : 0)], fresh: now - g.latest < RECENT };
+    }).sort((a, b) => (a.k === b.k ? 0 : a.k === 'c' ? -1 : 1)); // victims drawn on top
   }, [events, now]);
 
   const scale = width / 360;
   const viewState = { target: [0, (LAT_TOP + LAT_BOTTOM) / 2, 0], zoom: Math.log2(scale) };
   const k = Math.min(1, Math.max(0.4, width / 1100));
-  const radius = (d) => Math.min(4 + Math.sqrt(d.n) * 2.2, 20) * k;
+  const radius = (d) => Math.min(3 + Math.log2(d.n + 1) * 1.8, 13) * k;
   const color = (d) => (d.k === 'v' ? ORANGE : BLUE);
 
   const layers = [
@@ -67,13 +68,13 @@ export default function ThreatMap({ events, now }) {
     }),
     new ScatterplotLayer({
       id: 'glow', data: groups, getPosition: (d) => d.pos, radiusUnits: 'pixels',
-      getRadius: (d) => radius(d) * 2.2, getFillColor: (d) => [...color(d), 45],
+      getRadius: (d) => radius(d) * 1.6, getFillColor: (d) => [...color(d), 40],
       updateTriggers: { getRadius: k },
     }),
     new ScatterplotLayer({
-      id: 'pulse', data: groups.filter((g) => g.fresh), getPosition: (d) => d.pos, radiusUnits: 'pixels',
+      id: 'pulse', data: groups.filter((g) => g.fresh).sort((a, b) => b.latest - a.latest).slice(0, MAX_PULSES), getPosition: (d) => d.pos, radiusUnits: 'pixels',
       filled: false, stroked: true, lineWidthUnits: 'pixels', getLineWidth: 1.5,
-      getRadius: (d) => radius(d) * (1 + phase * 2), getLineColor: (d) => [...color(d), Math.round(230 * (1 - phase))],
+      getRadius: (d) => radius(d) * (1 + phase * 1.2), getLineColor: (d) => [...color(d), Math.round(230 * (1 - phase))],
       updateTriggers: { getRadius: phase, getLineColor: phase },
     }),
     new ScatterplotLayer({
