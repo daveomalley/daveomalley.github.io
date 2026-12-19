@@ -3,7 +3,7 @@
 export const site = {
   name: "Dave O'Malley",
   github: 'https://github.com/daveomalley',
-  linkedin: '', // e.g. 'https://www.linkedin.com/in/your-handle' (button hidden while empty)
+  linkedin: 'https://www.linkedin.com/in/dave-o-malley-4663338a/', // e.g. 'https://www.linkedin.com/in/your-handle' (button hidden while empty)
   email: '', // e.g. 'hello@daveomalley.dev' (button hidden while empty)
   contactLine: 'Open to talks, advisory work and conversations with people building security teams.',
 };
