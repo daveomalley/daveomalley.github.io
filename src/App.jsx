@@ -66,7 +66,7 @@ export default function App() {
           <div className="hero-main">
             <div className="eyebrow">OPERATIONAL SECURITY · THREAT INTEL · SECURITY AUTOMATION</div>
             <h1>{site.name}</h1>
-            <p>I run operational security at Monzo: threat intel, offensive security, detection, and the automation that ties them together. Before that I led the UK programme response to the Capital One data breach.</p>
+            <p>I run operational security at Monzo: security operations, threat intel, offensive security, detection, and the automation that ties them together. Before that I led the UK programme response to the Capital One data breach.</p>
             <div className="btns"><a className="btn primary" href="#writing">Read the writing</a><a className="btn" href="#contact">Get in touch</a></div>
           </div>
           <dl className="card facts">
