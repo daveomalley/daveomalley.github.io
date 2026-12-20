@@ -29,4 +29,11 @@ export const projects = [
     href: '',
     art: 'city',
   },
+  {
+    title: 'Tiny Safari Mysteries',
+    body: 'Side project: a cryptid podcast for curious kids, automated end to end with AI. Same rule as security, look closely at the small stuff.',
+    stack: 'Podcast · AI pipeline',
+    href: 'https://tinysafarimysteries.com/',
+    art: 'podcast',
+  },
 ];

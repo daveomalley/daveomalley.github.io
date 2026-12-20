@@ -221,6 +221,18 @@ function Art({ kind }) {
     const h = [64, 96, 40, 110, 52, 84, 30, 72, 100, 46], c = ['g', 'c', 'g', 'c', 'v', 'c', 'v', 'g', 'c', 'v'];
     return <div className="art city" aria-hidden="true">{h.map((x, i) => <span key={i} className={c[i]} style={{ height: x }} />)}</div>;
   }
+  if (kind === 'podcast') {
+    const h = [14, 28, 46, 22, 60, 36, 74, 30, 52, 20, 40, 16], c = ['g', 'c', 'c', 'g', 'v', 'c', 'v', 'g', 'c', 'g', 'c', 'g'];
+    return (
+      <div className="art" aria-hidden="true">
+        <svg width="240" height="100" viewBox="0 0 240 100" fill="none">
+          {h.map((x, i) => <rect key={i} x={14 + i * 14} y={50 - x / 2} width="8" height={x} rx="4" fill={c[i] === 'v' ? '#FF8A3D' : c[i] === 'c' ? '#4DA3FF' : '#33415a'} />)}
+          <circle cx="196" cy="42" r="20" stroke="#FFB37A" strokeWidth="3" />
+          <path d="M210 56 L228 74" stroke="#FFB37A" strokeWidth="5" strokeLinecap="round" />
+        </svg>
+      </div>
+    );
+  }
   if (kind === 'graph') {
     return (
       <div className="art" aria-hidden="true">
