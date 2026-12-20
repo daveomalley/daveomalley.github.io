@@ -32,8 +32,12 @@ export const projects = [
   {
     title: 'Tiny Safari Mysteries',
     body: 'Side project: a cryptid podcast for curious kids, automated end to end with AI. Same rule as security, look closely at the small stuff.',
-    stack: 'Podcast · AI pipeline',
-    href: 'https://tinysafarimysteries.com/',
+    stack: 'Website · Podcast · AI pipeline',
+    href: '',
+    links: [
+      { label: 'Website', href: 'https://tinysafarimysteries.com/' },
+      { label: 'Listen on Spotify', href: '' }, // paste the Spotify show URL here; the button stays hidden while empty
+    ],
     art: 'podcast',
   },
 ];

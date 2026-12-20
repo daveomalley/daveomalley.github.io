@@ -189,7 +189,14 @@ export default function App() {
               return (
                 <Tag key={p.title} className="card project" {...(p.href ? { href: p.href } : {})}>
                   <Art kind={p.art} />
-                  <div className="pad"><h3>{p.title}</h3><p>{p.body}</p><div className="mono muted sm">{p.stack}</div></div>
+                  <div className="pad">
+                    <h3>{p.title}</h3><p>{p.body}</p><div className="mono muted sm">{p.stack}</div>
+                    {p.links?.some((l) => l.href) && (
+                      <div className="project-links">
+                        {p.links.filter((l) => l.href).map((l) => <a key={l.label} href={l.href} target="_blank" rel="noopener">{l.label} ↗</a>)}
+                      </div>
+                    )}
+                  </div>
                 </Tag>
               );
             })}
