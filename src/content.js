@@ -36,7 +36,7 @@ export const projects = [
     href: '',
     links: [
       { label: 'Website', href: 'https://tinysafarimysteries.com/' },
-      { label: 'Listen on Spotify', href: '' }, // paste the Spotify show URL here; the button stays hidden while empty
+      { label: 'Listen on Spotify', href: 'https://open.spotify.com/show/0sBIutq12NO5FFYWgITab8' },
     ],
     art: 'podcast',
   },
