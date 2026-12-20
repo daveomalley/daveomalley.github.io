@@ -1,6 +1,6 @@
 ---
 title: "Train Like El Loco: Bielsa's Lessons for Cyber Readiness"
-date: 2026-12-19
+date: 2026-11-14
 tag: Incident response
 summary: "A plan is not a performance, and an Argentine football coach with a bucket worked that out long before most security teams did."
 ---
